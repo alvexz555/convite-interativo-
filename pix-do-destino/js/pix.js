@@ -17,14 +17,13 @@
   /*
    * CONFIGURAÇÃO
    *
-   * Substitua a string vazia pela chave Pix real.
-   * Enquanto estiver vazia, a cópia permanece desativada.
+   * Chave Pix informada pelo responsável pelo projeto.
    */
-  const PIX_KEY = "";
+  const PIX_KEY = "0fec9f1a-698f-46b9-9a8f-533ed1aaa298";
 
   /*
    * O HTML está dentro da pasta pix-do-destino/.
-   * "../" aponta para a página principal do site.
+   * " ../ " aponta para a página principal do site.
    */
   const PORTFOLIO_URL = "../";
   const INSTAGRAM_URL = "https://www.instagram.com/alvex.rise/";
