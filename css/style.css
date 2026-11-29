@@ -238,3 +238,31 @@ h2 em{color:#b47d91}
   .tear-message{font-size:clamp(15px,4.2vw,22px)}
   .tear-hint{font-size:5px;letter-spacing:.04em}
 }
+
+
+/* CORREÇÃO: a folha azul original cobre o livro inteiro */
+.book-cover{
+  inset:0 !important;
+  width:100% !important;
+  height:100%;
+  border-radius:10px !important;
+  background:transparent !important;
+  overflow:hidden;
+  box-shadow:none !important;
+  transform:none !important;
+}
+.book-cover .tear-half{
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:50.8% !important;
+  display:block;
+}
+.book-cover .tear-left{left:0 !important;right:auto !important;border-radius:10px 0 0 10px !important}
+.book-cover .tear-right{right:0 !important;left:auto !important;border-radius:0 10px 10px 0 !important}
+.book.open .book-cover{transform:none !important;pointer-events:none}
+@media(max-width:650px){
+  .book-cover{inset:0 !important;width:100% !important;border-radius:5px !important}
+  .book-cover .tear-left{border-radius:5px 0 0 5px !important}
+  .book-cover .tear-right{border-radius:0 5px 5px 0 !important}
+}
