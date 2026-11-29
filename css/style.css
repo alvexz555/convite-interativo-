@@ -195,7 +195,7 @@ h2 em{color:#b47d91}
 .book.open .tear-left{transform:translate(-105%,8%) rotate(-5deg);opacity:0}
 .book.open .tear-right{transform:translate(105%,-7%) rotate(5deg);opacity:0}
 .book.open .cover-frame{opacity:0;transform:scale(.96)}
-.book.open .book-cover{pointer-events:none}
+.book.open .book-cover{transform:none;pointer-events:none}
 .page-right .location-detail small{max-width:100%;overflow-wrap:anywhere}
 .page-right .location-detail{gap:4px}
 @media(max-width:650px){
