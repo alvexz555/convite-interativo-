@@ -1,95 +1,53 @@
-"use strict";
-
-/**
- * A.RISE | Site institucional
- * Arquivo: js/main.js
- *
- * Responsabilidades:
- * - Atualizar o ano do rodapé.
- * - Controlar o menu para dispositivos móveis.
- * - Fechar o menu após a navegação.
- * - Configurar links externos do Instagram.
- */
-
 (() => {
-  function initializeYear() {
-    const yearElements = document.querySelectorAll("[data-current-year]");
-    const currentYear = String(new Date().getFullYear());
+  const config = window.INVITATION_CONFIG || {};
+  const ocean = document.querySelector(".ocean");
+  const shell = document.getElementById("openShell");
+  const intro = document.getElementById("intro");
+  const invitation = document.getElementById("invitation");
+  const rsvp = document.getElementById("rsvpButton");
+  let opened = false;
 
-    yearElements.forEach((element) => {
-      element.textContent = currentYear;
-    });
-  }
+  const put = (id, value) => {
+    const node = document.getElementById(id);
+    if (node && value) node.textContent = value;
+  };
 
-  function initializeExternalLinks() {
-    const externalLinks = document.querySelectorAll(
-      'a[href^="https://www.instagram.com/"]'
-    );
+  put("guestName", config.guestName || "Você");
+  put("eventName", config.eventName || "Uma celebração especial");
+  put("eventDate", config.date || "Em breve");
+  put("eventTime", config.time || "Horário a confirmar");
+  put("eventPlace", config.place || "Local a confirmar");
+  put("eventAddress", config.address || "Endereço em breve");
+  put("message", config.message || "Sua presença tornará esse momento ainda mais especial.");
+  put("giftNote", config.giftNote || "Sua presença é o melhor presente.");
 
-    externalLinks.forEach((link) => {
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-    });
-  }
-
-  function initializeMobileMenu() {
-    const toggle = document.querySelector("[data-menu-toggle]");
-    const navigation = document.querySelector("#main-navigation");
-
-    if (!toggle || !navigation) {
-      return;
-    }
-
-    function closeMenu() {
-      toggle.setAttribute("aria-expanded", "false");
-      toggle.setAttribute("aria-label", "Abrir menu");
-      navigation.classList.remove("is-open");
-      document.body.classList.remove("menu-open");
-    }
-
-    function openMenu() {
-      toggle.setAttribute("aria-expanded", "true");
-      toggle.setAttribute("aria-label", "Fechar menu");
-      navigation.classList.add("is-open");
-      document.body.classList.add("menu-open");
-    }
-
-    toggle.addEventListener("click", () => {
-      const isExpanded = toggle.getAttribute("aria-expanded") === "true";
-
-      if (isExpanded) {
-        closeMenu();
-      } else {
-        openMenu();
-      }
-    });
-
-    navigation.querySelectorAll('a[href^="#"]').forEach((link) => {
-      link.addEventListener("click", closeMenu);
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
-        closeMenu();
-      }
-    });
-
-    window.addEventListener("resize", () => {
-      if (window.innerWidth > 760) {
-        closeMenu();
-      }
-    });
-  }
-
-  function initialize() {
-    initializeYear();
-    initializeExternalLinks();
-    initializeMobileMenu();
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initialize, { once: true });
+  if (config.whatsapp) {
+    const phone = String(config.whatsapp).replace(/\D/g, "");
+    const text = encodeURIComponent("Olá! Quero confirmar minha presença no evento.");
+    rsvp.href = `https://wa.me/${phone}?text=${text}`;
   } else {
-    initialize();
+    rsvp.hidden = true;
   }
+
+  function openInvitation() {
+    if (opened) return;
+    opened = true;
+    shell.setAttribute("aria-expanded", "true");
+    invitation.setAttribute("aria-hidden", "false");
+    ocean.classList.add("opened");
+    window.setTimeout(() => {
+      invitation.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 450);
+  }
+
+  function replay() {
+    opened = false;
+    shell.setAttribute("aria-expanded", "false");
+    invitation.setAttribute("aria-hidden", "true");
+    ocean.classList.remove("opened");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  shell.addEventListener("click", openInvitation);
+  document.getElementById("replay").addEventListener("click", replay);
 })();

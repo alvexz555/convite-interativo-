@@ -1,22 +1,87 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0b0c">
-  <meta
-    http-equiv="refresh"
-    content="0; url=./pix-do-destino/"
-  >
-  <title>PIX DO DESTINO | A.RISE</title>
-  <script>
-    window.location.replace("./pix-do-destino/");
-  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#073b59">
+  <meta name="description" content="Um convite especial espera por você no fundo do mar.">
+  <title>Um convite especial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <p>
-    Abrindo PIX DO DESTINO...
-    <a href="./pix-do-destino/">Continuar</a>
-  </p>
+  <main class="ocean" id="top">
+    <div class="water-glow"></div><div class="caustics"></div>
+    <div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="seaweed seaweed-left" aria-hidden="true"></div><div class="seaweed seaweed-right" aria-hidden="true"></div>
+    <div class="decor decor-star star-one" aria-hidden="true">✦</div>
+    <div class="decor decor-star star-two" aria-hidden="true">✧</div>
+    <div class="decor decor-shell shell-left" aria-hidden="true">❧</div>
+    <div class="decor decor-pearl pearl-one" aria-hidden="true"></div>
+    <div class="decor decor-pearl pearl-two" aria-hidden="true"></div>
+    <div class="decor decor-coral coral-left" aria-hidden="true">✺</div>
+    <div class="decor decor-coral coral-right" aria-hidden="true">✺</div>
+
+    <header class="topline"><span class="topline-mark">✧</span><span>UMA EXPERIÊNCIA ESPECIAL</span><span class="topline-mark">✧</span></header>
+
+    <section class="intro" id="intro">
+      <p class="eyebrow">HÁ ALGO ESPECIAL À SUA ESPERA</p>
+      <h1>Uma pequena<br><em>surpresa do mar</em></h1>
+      <p class="intro-copy">Entre as ondas e os segredos do oceano,<br>encontramos algo que queremos compartilhar.</p>
+      <div class="shell-stage">
+        <div class="shell-halo"></div>
+        <button class="shell-button" id="openShell" type="button" aria-label="Abrir a concha e descobrir o convite">
+          <span class="shell-aura"></span>
+          <svg class="shell-svg" viewBox="0 0 240 190" role="img" aria-hidden="true">
+            <defs>
+              <linearGradient id="shellOuter" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffdf5"/><stop offset=".48" stop-color="#b9e5ed"/><stop offset="1" stop-color="#5b9eae"/></linearGradient>
+              <linearGradient id="shellInner" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#f5c9d8"/><stop offset="1" stop-color="#9ccbd5"/></linearGradient>
+              <radialGradient id="pearl"><stop stop-color="#fff"/><stop offset=".7" stop-color="#e7f8f8"/><stop offset="1" stop-color="#9ccbd5"/></radialGradient>
+            </defs>
+            <ellipse cx="120" cy="153" rx="88" ry="18" fill="#06344b" opacity=".22"/>
+            <g class="shell-lid">
+              <path d="M35 119 C37 66 73 25 120 17 C167 25 203 66 205 119 C177 139 63 139 35 119Z" fill="url(#shellOuter)" stroke="#eaffff" stroke-width="3"/>
+              <path d="M48 116 Q120 48 192 116 M65 120 Q120 63 175 120 M83 123 Q120 78 157 123 M103 126 Q120 96 137 126" fill="none" stroke="#6ba9b5" stroke-width="3" opacity=".65"/>
+              <path d="M47 111 Q120 78 193 111 Q120 145 47 111Z" fill="url(#shellInner)" opacity=".9"/>
+            </g>
+            <g class="shell-base">
+              <path d="M27 125 Q120 93 213 125 Q201 175 120 179 Q39 175 27 125Z" fill="url(#shellOuter)" stroke="#efffff" stroke-width="3"/>
+              <path d="M40 130 Q120 112 200 130 M52 139 Q120 122 188 139 M70 150 Q120 137 170 150 M92 161 Q120 154 148 161" fill="none" stroke="#5c9eac" stroke-width="3" opacity=".6"/>
+            </g>
+            <circle class="shell-pearl" cx="120" cy="128" r="17" fill="url(#pearl)" stroke="#fff" stroke-width="2"/>
+            <circle cx="114" cy="122" r="4" fill="#fff" opacity=".9"/>
+          </svg>
+          <span class="shell-spark spark-a">✧</span><span class="shell-spark spark-b">✦</span>
+        </button>
+      </div>
+      <p class="tap-hint"><span class="tap-dot"></span> TOQUE NA CONCHA PARA ABRIR</p>
+    </section>
+
+    <section class="invitation" id="invitation" aria-hidden="true">
+      <div class="invitation-card">
+        <div class="card-top-ornament">✧　❧　✧</div>
+        <p class="eyebrow">VOCÊ É NOSSO CONVIDADO</p>
+        <h2>Vamos celebrar<br><em>um momento especial</em></h2>
+        <div class="pearl-divider"><span></span><i>✧</i><span></span></div>
+        <p class="guest-line">Com carinho, convidamos</p>
+        <p class="guest-name" id="guestName">Você</p>
+        <p class="event-name" id="eventName">Uma celebração especial</p>
+        <div class="event-details">
+          <div class="detail"><span class="detail-icon">◷</span><span class="detail-label">DATA E HORÁRIO</span><strong id="eventDate">Em breve</strong><small id="eventTime">Horário a confirmar</small></div>
+          <div class="detail"><span class="detail-icon">⌖</span><span class="detail-label">LOCAL</span><strong id="eventPlace">Local a confirmar</strong><small id="eventAddress">Endereço em breve</small></div>
+        </div>
+        <p class="card-message" id="message">Sua presença tornará esse momento ainda mais especial.</p>
+        <a class="rsvp-button" id="rsvpButton" href="#" target="_blank" rel="noopener">CONFIRMAR PRESENÇA <span>↗</span></a>
+        <p class="gift-note" id="giftNote">Sua presença é o melhor presente.</p>
+        <button class="replay-button" id="replay" type="button">↻ REVIVER A EXPERIÊNCIA</button>
+        <div class="card-bottom-ornament">✧　❧　✧</div>
+      </div>
+    </section>
+    <footer class="footer">FEITO COM CARINHO <span>✦</span> SOB A LUZ DO OCEANO</footer>
+  </main>
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>
