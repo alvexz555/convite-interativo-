@@ -5,7 +5,6 @@
   const invitation = document.getElementById("invitation");
   const book = document.getElementById("book");
   const openLetter = document.getElementById("openLetter");
-  const instruction = document.getElementById("letterInstruction");
   const rsvp = document.getElementById("rsvpButton");
   const put = (id,value) => { const node=document.getElementById(id); if(node&&value) node.textContent=value; };
   put("guestName",config.guestName||"Você");
@@ -59,12 +58,10 @@
     if(book.classList.contains("open")) return;
     book.classList.add("open");
     openLetter.setAttribute("aria-expanded","true");
-    instruction.textContent="A CARTA ESTÁ ABERTA";
   }
   function replay(){
     book.classList.remove("open");
     openLetter.setAttribute("aria-expanded","false");
-    instruction.textContent="TOQUE NA CARTA PARA ABRIR";
     invitation.setAttribute("aria-hidden","true");
     ocean.classList.remove("opened");
     shell.disabled=false;
