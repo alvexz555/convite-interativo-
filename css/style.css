@@ -154,3 +154,57 @@ h2 em{color:#b47d91}
  .page-right .pearl-divider{margin:5px 0}.page-right .event-name{margin-bottom:5px}
  .page-right .event-details{margin-bottom:4px}.page-right .card-message{margin:4px auto}
 }
+
+/* Folha azul independente: rasgo central que revela o convite por baixo */
+.book-cover{
+  inset:0;
+  width:100%;
+  border-radius:10px;
+  transform:none;
+  transform-origin:center;
+  overflow:hidden;
+  background:transparent;
+  box-shadow:none;
+  transition:none;
+}
+.tear-half{
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:50.8%;
+  background:linear-gradient(125deg,#17617a 0%,#0d4968 52%,#082f49 100%);
+  box-shadow:inset 0 0 35px rgba(0,20,38,.2);
+  transition:transform 1.55s cubic-bezier(.65,0,.25,1),opacity 1.15s ease;
+  will-change:transform,opacity;
+}
+.tear-left{
+  left:0;
+  clip-path:polygon(0 0,100% 0,96% 8%,100% 15%,95% 23%,100% 31%,95% 39%,100% 47%,94% 55%,100% 63%,95% 71%,100% 80%,95% 88%,100% 95%,96% 100%,0 100%);
+  border-radius:10px 0 0 10px;
+}
+.tear-right{
+  right:0;
+  clip-path:polygon(4% 0,100% 0,100% 100%,4% 100%,0 95%,5% 88%,0 80%,5% 71%,0 63%,6% 55%,0 47%,5% 39%,0 31%,5% 23%,0 15%,4% 8%);
+  border-radius:0 10px 10px 0;
+}
+.cover-frame{
+  z-index:2;
+  pointer-events:none;
+  transition:opacity .35s ease,transform .5s ease;
+}
+.book.open .tear-left{transform:translate(-105%,8%) rotate(-5deg);opacity:0}
+.book.open .tear-right{transform:translate(105%,-7%) rotate(5deg);opacity:0}
+.book.open .cover-frame{opacity:0;transform:scale(.96)}
+.book.open .book-cover{pointer-events:none}
+.page-right .location-detail small{max-width:100%;overflow-wrap:anywhere}
+.page-right .location-detail{gap:4px}
+@media(max-width:650px){
+  .book-cover{border-radius:5px}
+  .tear-left{border-radius:5px 0 0 5px}
+  .tear-right{border-radius:0 5px 5px 0}
+  .page-right .location-detail{padding:7px 3px}
+  .page-right .location-detail small{font-size:7px;line-height:1.25}
+}
+@media(prefers-reduced-motion:reduce){
+  .tear-half,.cover-frame{transition-duration:.01ms}
+}
