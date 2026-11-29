@@ -220,3 +220,21 @@ h2 em{color:#b47d91}
 .map-button{background:#286f83;color:#fff;border-color:#286f83}
 .map-button:focus-visible,.copy-address-button:focus-visible{outline:2px solid #286f83;outline-offset:2px}
 @media(max-width:650px){.book-cover{inset:0 0 0 50%;width:50%;border-radius:0 5px 5px 0}.cover-frame{inset:8px 5px}.location-actions{gap:4px}.map-button,.copy-address-button{font-size:5.5px;padding:5px 6px;min-height:24px;letter-spacing:.04em}}
+
+
+/* Texto distribuído nas duas partes da folha azul rasgável */
+.letter-instruction{display:none}
+.tear-half{display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.tear-copy{position:relative;z-index:1;width:100%;height:100%;padding:16px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2vh,18px);color:#f3ffff;pointer-events:none}
+.tear-kicker{font-size:clamp(6px,.85vw,9px);font-weight:700;letter-spacing:.16em;line-height:1.5;color:#c9e9ec}
+.tear-symbol{font-size:clamp(25px,4vw,42px);line-height:1;color:#d9f1ee;text-shadow:0 4px 14px rgba(0,0,0,.2)}
+.tear-message{font:clamp(16px,2.5vw,27px)/1.2 "Playfair Display",Georgia,serif;color:#fff;text-align:center}
+.tear-hint{margin-top:clamp(4px,1.5vh,12px);font-size:clamp(5px,.65vw,7px);font-weight:700;letter-spacing:.1em;line-height:1.5;color:#c9e9ec}
+.book.open .tear-copy{opacity:0;transition:opacity .2s ease}
+@media(max-width:650px){
+  .tear-copy{padding:10px 4px;gap:clamp(8px,1.8vh,15px)}
+  .tear-kicker{font-size:6px;letter-spacing:.1em}
+  .tear-symbol{font-size:clamp(22px,6vw,32px)}
+  .tear-message{font-size:clamp(15px,4.2vw,22px)}
+  .tear-hint{font-size:5px;letter-spacing:.04em}
+}
