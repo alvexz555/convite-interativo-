@@ -60,24 +60,36 @@
     </section>
 
     <section class="invitation" id="invitation" aria-hidden="true">
-      <div class="invitation-card">
-        <div class="card-top-ornament">✧　❧　✧</div>
-        <p class="eyebrow">VOCÊ É NOSSO CONVIDADO</p>
-        <h2>Vamos celebrar<br><em>um momento especial</em></h2>
-        <div class="pearl-divider"><span></span><i>✧</i><span></span></div>
-        <p class="guest-line">Com carinho, convidamos</p>
-        <p class="guest-name" id="guestName">Você</p>
-        <p class="event-name" id="eventName">Uma celebração especial</p>
-        <div class="event-details">
-          <div class="detail"><span class="detail-icon">◷</span><span class="detail-label">DATA E HORÁRIO</span><strong id="eventDate">Em breve</strong><small id="eventTime">Horário a confirmar</small></div>
-          <div class="detail"><span class="detail-icon">⌖</span><span class="detail-label">LOCAL</span><strong id="eventPlace">Local a confirmar</strong><small id="eventAddress">Endereço em breve</small></div>
+      <div class="letter-instruction" id="letterInstruction">TOQUE NA CARTA PARA ABRIR</div>
+      <div class="book-scene"><div class="book" id="book">
+        <div class="book-pages">
+          <article class="book-page page-left"><div class="page-inner">
+            <div class="page-ornament">✧　❧　✧</div><p class="page-kicker">UM CONVITE ESPECIAL</p>
+            <h2>Um momento<br><em>para guardar</em></h2><div class="page-pearl">✧</div>
+            <p class="page-verse">Há momentos que merecem ser celebrados ao lado de pessoas especiais.</p>
+            <div class="page-footer">COM CARINHO, ESPERAMOS POR VOCÊ</div>
+          </div></article>
+          <article class="book-page page-right"><div class="page-inner">
+            <div class="page-ornament">✧　❧　✧</div><p class="page-kicker">VOCÊ É NOSSO CONVIDADO</p>
+            <h2>Vamos celebrar<br><em>um momento especial</em></h2>
+            <div class="pearl-divider"><span></span><i>✧</i><span></span></div>
+            <p class="guest-line">Com carinho, convidamos</p><p class="guest-name" id="guestName">Você</p>
+            <p class="event-name" id="eventName">Uma celebração especial</p>
+            <div class="event-details">
+              <div class="detail"><span class="detail-icon">◷</span><span class="detail-label">DATA E HORÁRIO</span><strong id="eventDate">Em breve</strong><small id="eventTime">Horário a confirmar</small></div>
+              <div class="detail"><span class="detail-icon">⌖</span><span class="detail-label">LOCAL</span><strong id="eventPlace">Local a confirmar</strong><small id="eventAddress">Endereço em breve</small></div>
+            </div>
+            <p class="card-message" id="message">Sua presença tornará esse momento ainda mais especial.</p>
+            <a class="rsvp-button" id="rsvpButton" href="#" target="_blank" rel="noopener">CONFIRMAR PRESENÇA <span>↗</span></a>
+            <p class="gift-note" id="giftNote">Sua presença é o melhor presente.</p>
+            <button class="replay-button" id="replay" type="button">↻ VOLTAR AO INÍCIO</button>
+            <div class="card-bottom-ornament">✧　❧　✧</div>
+          </div></article>
         </div>
-        <p class="card-message" id="message">Sua presença tornará esse momento ainda mais especial.</p>
-        <a class="rsvp-button" id="rsvpButton" href="#" target="_blank" rel="noopener">CONFIRMAR PRESENÇA <span>↗</span></a>
-        <p class="gift-note" id="giftNote">Sua presença é o melhor presente.</p>
-        <button class="replay-button" id="replay" type="button">↻ REVIVER A EXPERIÊNCIA</button>
-        <div class="card-bottom-ornament">✧　❧　✧</div>
-      </div>
+        <button class="book-cover" id="openLetter" type="button" aria-label="Abrir a carta">
+          <span class="cover-frame"><span class="cover-top">UM CONVITE</span><span class="cover-shell">❧</span><span class="cover-pearl"></span><span class="cover-title">Um dia<br><em>especial</em></span><span class="cover-bottom">ABRA PARA DESCOBRIR</span></span>
+        </button>
+      </div></div>
     </section>
     <footer class="footer">FEITO COM CARINHO <span>✦</span> SOB A LUZ DO OCEANO</footer>
   </main>
