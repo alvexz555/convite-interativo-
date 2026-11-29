@@ -18,10 +18,37 @@
   put("message",config.message||"Sua presença tornará esse momento ainda mais especial.");
   put("giftNote",config.giftNote||"Sua presença é o melhor presente.");
   if(config.whatsapp){
-    const phone=String(config.whatsapp).replace(/\\D/g,"");
+    const phone=String(config.whatsapp).replace(/\D/g,"");
     const message=encodeURIComponent("Olá! Quero confirmar minha presença no evento.");
     rsvp.href="https://wa.me/"+phone+"?text="+message;
   }else{rsvp.hidden=true;}
+  const addressText = [config.address, config.place, config.reference, "São Paulo, SP"].filter(Boolean).join(", ");
+  const mapButton = document.getElementById("mapButton");
+  const copyAddressButton = document.getElementById("copyAddressButton");
+  if(mapButton) mapButton.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(addressText);
+  if(copyAddressButton) copyAddressButton.addEventListener("click", async () => {
+    const original = copyAddressButton.textContent;
+    try {
+      if(navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(addressText);
+      } else {
+        const field = document.createElement("textarea");
+        field.value = addressText;
+        field.setAttribute("readonly", "");
+        field.style.position = "fixed";
+        field.style.opacity = "0";
+        document.body.appendChild(field);
+        field.select();
+        document.execCommand("copy");
+        field.remove();
+      }
+      copyAddressButton.textContent = "ENDEREÇO COPIADO ✓";
+      window.setTimeout(() => copyAddressButton.textContent = original, 2200);
+    } catch(error) {
+      copyAddressButton.textContent = "NÃO FOI POSSÍVEL COPIAR";
+      window.setTimeout(() => copyAddressButton.textContent = original, 2200);
+    }
+  });
   function revealLetter(){
     shell.disabled=true;
     invitation.setAttribute("aria-hidden","false");
