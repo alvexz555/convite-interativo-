@@ -13,7 +13,8 @@
   put("eventDate",config.date||"Em breve");
   put("eventTime",config.time||"Horário a confirmar");
   put("eventPlace",config.place||"Local a confirmar");
-  put("eventAddress",config.address||"Endereço em breve");
+  put("eventAddress",config.address||"Rua Solange, 123 · CEP 08180-633");
+  put("eventReference",config.reference||"Ao lado do Parque do Jardim Helena");
   put("message",config.message||"Sua presença tornará esse momento ainda mais especial.");
   put("giftNote",config.giftNote||"Sua presença é o melhor presente.");
   if(config.whatsapp){
