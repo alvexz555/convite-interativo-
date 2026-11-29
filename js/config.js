@@ -2,10 +2,10 @@
 window.INVITATION_CONFIG = {
   guestName: "Você",
   eventName: "Uma celebração especial",
-  date: "Em breve",
-  time: "Horário a confirmar",
-  place: "Local a confirmar",
-  address: "Endereço em breve",
+  date: "22 de dezembro",
+  time: "Às 22h",
+  place: "Jardim Pantanal · Jardim Helena",
+  address: "Rua Solange, 123 · CEP 08180-633",
   message: "Sua presença tornará esse momento ainda mais especial.",
   giftNote: "Sua presença é o melhor presente.",
   whatsapp: "" // Ex.: 5511999999999. Deixe vazio para ocultar o botão de confirmação.
