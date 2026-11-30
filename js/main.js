@@ -5,6 +5,8 @@
   const invitation = document.getElementById("invitation");
   const book = document.getElementById("book");
   const openLetter = document.getElementById("openLetter");
+  const openDetails = document.getElementById("openDetails");
+  const detailsCard = document.getElementById("detailsCard");
   const rsvp = document.getElementById("rsvpButton");
   const put = (id,value) => { const node=document.getElementById(id); if(node&&value) node.textContent=value; };
   put("guestName",config.guestName||"Você");
@@ -17,7 +19,7 @@
   put("message",config.message||"Sua presença tornará esse momento ainda mais especial.");
   put("giftNote",config.giftNote||"Sua presença é o melhor presente.");
   if(config.whatsapp){
-    const phone=String(config.whatsapp).replace(/\D/g,"");
+    const phone=String(config.whatsapp).replace(/\\D/g,"");
     const message=encodeURIComponent("Olá! Quero confirmar minha presença no evento.");
     rsvp.href="https://wa.me/"+phone+"?text="+message;
   }else{rsvp.hidden=true;}
@@ -54,20 +56,34 @@
     ocean.classList.add("opened");
     window.setTimeout(()=>invitation.scrollIntoView({behavior:"smooth",block:"center"}),350);
   }
-  function openBook(){
-    if(book.classList.contains("open")) return;
-    book.classList.add("open");
-    openLetter.setAttribute("aria-expanded","true");
+  function showSecondCard(){
+    book.classList.add("stage-two");
+    detailsCard.setAttribute("aria-hidden","false");
+    document.getElementById("messageCard").setAttribute("aria-hidden","true");
+    window.setTimeout(()=>openDetails.focus({preventScroll:true}),450);
+  }
+  function tearFirstCard(){
+    if(openLetter.classList.contains("torn")) return;
+    openLetter.classList.add("torn");
+    window.setTimeout(showSecondCard,2600);
+  }
+  function tearSecondCard(){
+    if(openDetails.classList.contains("torn")) return;
+    openDetails.classList.add("torn");
   }
   function replay(){
-    book.classList.remove("open");
-    openLetter.setAttribute("aria-expanded","false");
+    book.classList.remove("stage-two");
+    openLetter.classList.remove("torn");
+    openDetails.classList.remove("torn");
+    detailsCard.setAttribute("aria-hidden","true");
+    document.getElementById("messageCard").setAttribute("aria-hidden","false");
     invitation.setAttribute("aria-hidden","true");
     ocean.classList.remove("opened");
     shell.disabled=false;
     window.scrollTo({top:0,behavior:"smooth"});
   }
   shell.addEventListener("click",revealLetter);
-  openLetter.addEventListener("click",openBook);
+  openLetter.addEventListener("click",tearFirstCard);
+  openDetails.addEventListener("click",tearSecondCard);
   document.getElementById("replay").addEventListener("click",replay);
 })();
