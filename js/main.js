@@ -57,17 +57,19 @@
     window.setTimeout(()=>invitation.scrollIntoView({behavior:"smooth",block:"center"}),350);
   }
   function showSecondCard(){
+    if(book.classList.contains("stage-two")) return;
     book.classList.add("stage-two");
     detailsCard.setAttribute("aria-hidden","false");
     document.getElementById("messageCard").setAttribute("aria-hidden","true");
-    window.setTimeout(()=>openDetails.focus({preventScroll:true}),450);
+    window.setTimeout(()=>openDetails.focus({preventScroll:true}),750);
   }
-  function tearFirstCard(){
+  function tearFirstCard(event){
+    if(event) event.stopPropagation();
     if(openLetter.classList.contains("torn")) return;
     openLetter.classList.add("torn");
-    window.setTimeout(showSecondCard,2600);
   }
-  function tearSecondCard(){
+  function tearSecondCard(event){
+    if(event) event.stopPropagation();
     if(openDetails.classList.contains("torn")) return;
     openDetails.classList.add("torn");
   }
@@ -84,6 +86,11 @@
   }
   shell.addEventListener("click",revealLetter);
   openLetter.addEventListener("click",tearFirstCard);
+  document.getElementById("messageCard").addEventListener("click", () => {
+    if(openLetter.classList.contains("torn") && !book.classList.contains("stage-two")) {
+      showSecondCard();
+    }
+  });
   openDetails.addEventListener("click",tearSecondCard);
   document.getElementById("replay").addEventListener("click",replay);
 })();
