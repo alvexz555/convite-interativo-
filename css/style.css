@@ -434,3 +434,17 @@ h2 em{color:#b47d91}
  .card-tear .tear-half,.tear-label{transition-duration:.01ms}
  .book.stage-two .page-left,.book.stage-two .page-right{animation-duration:.01ms}
 }
+
+
+/* Cartas azuis lisas: sem instruções ou textos sobre a superfície */
+.card-tear{background:linear-gradient(135deg,#17617a 0%,#0d4968 55%,#082f49 100%);cursor:pointer}
+.card-tear .tear-half{background:transparent;box-shadow:none;clip-path:none;border-radius:0}
+.card-tear .tear-left{left:0;right:auto;border-radius:12px 0 0 12px}
+.card-tear .tear-right{right:0;left:auto;border-radius:0 12px 12px 0}
+.card-tear.torn .tear-left{transform:translateX(-105%);opacity:0}
+.card-tear.torn .tear-right{transform:translateX(105%);opacity:0}
+@media(max-width:650px){
+ .card-tear{border-radius:9px}
+ .card-tear .tear-left{border-radius:9px 0 0 9px}
+ .card-tear .tear-right{border-radius:0 9px 9px 0}
+}
