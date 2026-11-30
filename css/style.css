@@ -537,3 +537,59 @@ h2 em{color:#b47d91}
   transform:translate3d(105%,0,0) rotate(3deg) !important;
 }
 .card-tear.torn{pointer-events:none !important}
+
+
+/* CAPAS INTERATIVAS: azul liso com abertura em rasgo */
+.card-tear{
+  position:absolute !important;
+  inset:0 !important;
+  z-index:20 !important;
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:12px !important;
+  background:#0d4968 !important;
+  opacity:1 !important;
+  overflow:hidden !important;
+  cursor:pointer !important;
+  pointer-events:auto;
+  appearance:none;
+  -webkit-appearance:none;
+}
+.card-tear .tear-half{
+  display:block !important;
+  position:absolute !important;
+  top:0 !important;
+  bottom:0 !important;
+  width:51% !important;
+  background:#0d4968 !important;
+  box-shadow:none !important;
+  border:0 !important;
+  transition:transform 1s cubic-bezier(.65,0,.25,1) !important;
+  will-change:transform;
+}
+.card-tear .tear-left{
+  left:0 !important;
+  right:auto !important;
+  border-radius:12px 0 0 12px !important;
+  clip-path:polygon(0 0,100% 0,95% 7%,100% 14%,94% 22%,100% 30%,94% 38%,100% 46%,94% 54%,100% 62%,94% 70%,100% 79%,94% 87%,100% 94%,95% 100%,0 100%) !important;
+}
+.card-tear .tear-right{
+  right:0 !important;
+  left:auto !important;
+  border-radius:0 12px 12px 0 !important;
+  clip-path:polygon(5% 0,100% 0,100% 100%,5% 100%,0 94%,6% 87%,0 79%,6% 70%,0 62%,6% 54%,0 46%,6% 38%,0 30%,6% 22%,0 14%,5% 7%) !important;
+}
+.card-tear .tear-label{display:none !important}
+.card-tear.torn{background:transparent !important;pointer-events:none !important}
+.card-tear.torn .tear-left{transform:translate3d(-110%,0,0) rotate(-4deg) !important}
+.card-tear.torn .tear-right{transform:translate3d(110%,0,0) rotate(4deg) !important}
+.book.stage-two .page-right .card-tear:not(.torn){pointer-events:auto !important}
+@media(max-width:650px){
+  .card-tear{border-radius:9px !important}
+  .card-tear .tear-left{border-radius:9px 0 0 9px !important}
+  .card-tear .tear-right{border-radius:0 9px 9px 0 !important}
+}
