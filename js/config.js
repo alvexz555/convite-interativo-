@@ -3,7 +3,7 @@ window.INVITATION_CONFIG = {
   guestName: "Você",
   eventName: "Uma celebração especial",
   date: "22 de dezembro",
-  time: "Às 22h",
+  time: "Às 12h",
   place: "Jardim Pantanal · Jardim Helena",
   address: "Rua Solange, 123 · CEP 08180-633",
   reference: "Ao lado do Parque do Jardim Helena",
