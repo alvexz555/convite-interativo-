@@ -62,31 +62,40 @@
     <section class="invitation" id="invitation" aria-hidden="true">
       <div class="book-scene"><div class="book" id="book">
         <div class="book-pages">
-          <article class="book-page page-left"><div class="page-inner">
-            <div class="page-ornament">✧　❧　✧</div><p class="page-kicker">UM CONVITE ESPECIAL</p>
-            <h2>Um momento<br><em>para guardar</em></h2><div class="page-pearl">✧</div>
-            <p class="page-verse">Há momentos que merecem ser celebrados ao lado de pessoas especiais.</p>
-            <div class="page-footer">COM CARINHO, ESPERAMOS POR VOCÊ</div>
-          </div></article>
-          <article class="book-page page-right"><div class="page-inner">
-            <div class="page-ornament">✧　❧　✧</div><p class="page-kicker">VOCÊ É NOSSO CONVIDADO</p>
-            <h2>Vamos celebrar<br><em>um momento especial</em></h2>
-            <div class="pearl-divider"><span></span><i>✧</i><span></span></div>
-            <p class="guest-line">Com carinho, convidamos</p><p class="guest-name" id="guestName">Você</p>
-            <p class="event-name" id="eventName">Uma celebração especial</p>
-            <div class="event-details">
-              <div class="detail"><span class="detail-icon">◷</span><span class="detail-label">DATA E HORÁRIO</span><strong id="eventDate">Em breve</strong><small id="eventTime">Horário a confirmar</small></div>
-              <div class="detail location-detail"><span class="detail-icon">⌖</span><span class="detail-label">ONDE VAMOS CELEBRAR</span><strong id="eventPlace">Jardim Pantanal · Jardim Helena</strong><small id="eventAddress">Rua Solange, 123 · CEP 08180-633</small><small id="eventReference">Ao lado do Parque do Jardim Helena</small><div class="location-actions"><a class="map-button" id="mapButton" href="https://www.google.com/maps/search/?api=1&query=Rua%20Solange%2C%20123%2C%20Jardim%20Pantanal%2C%20Jardim%20Helena%2C%20S%C3%A3o%20Paulo%2C%20SP" target="_blank" rel="noopener">ABRIR NO MAPS ↗</a><button class="copy-address-button" id="copyAddressButton" type="button">COPIAR ENDEREÇO</button></div></div>
+          <article class="book-page page-left" id="messageCard">
+            <div class="page-inner">
+              <div class="page-ornament">✧　❧　✧</div><p class="page-kicker">UM CONVITE ESPECIAL</p>
+              <h2>Um momento<br><em>para guardar</em></h2><div class="page-pearl">✧</div>
+              <p class="page-verse">Há momentos que merecem ser celebrados ao lado de pessoas especiais.</p>
+              <div class="page-footer">COM CARINHO, ESPERAMOS POR VOCÊ</div>
             </div>
-            <p class="card-message" id="message">Sua presença tornará esse momento ainda mais especial.</p>
-            <a class="rsvp-button" id="rsvpButton" href="#" target="_blank" rel="noopener">CONFIRMAR PRESENÇA <span>↗</span></a>
-            <button class="replay-button" id="replay" type="button">↻ VOLTAR AO INÍCIO</button>
-            <div class="card-bottom-ornament">✧　❧　✧</div>
-          </div></article>
+            <button class="card-tear" id="openLetter" type="button" aria-label="Rasgar a primeira carta e revelar a mensagem">
+              <span class="tear-half tear-left" aria-hidden="true"></span><span class="tear-half tear-right" aria-hidden="true"></span>
+              <span class="tear-label"><small>UMA MENSAGEM ESPECIAL</small><strong>Um momento<br>para guardar</strong><small>TOQUE PARA RASGAR</small></span>
+            </button>
+          </article>
+          <article class="book-page page-right" id="detailsCard" aria-hidden="true">
+            <div class="page-inner">
+              <div class="page-ornament">✧　❧　✧</div><p class="page-kicker">VOCÊ É NOSSO CONVIDADO</p>
+              <h2>Vamos celebrar<br><em>um momento especial</em></h2>
+              <div class="pearl-divider"><span></span><i>✧</i><span></span></div>
+              <p class="guest-line">Com carinho, convidamos</p><p class="guest-name" id="guestName">Você</p>
+              <p class="event-name" id="eventName">Uma celebração especial</p>
+              <div class="event-details">
+                <div class="detail"><span class="detail-icon">◷</span><span class="detail-label">DATA E HORÁRIO</span><strong id="eventDate">Em breve</strong><small id="eventTime">Horário a confirmar</small></div>
+                <div class="detail location-detail"><span class="detail-icon">⌖</span><span class="detail-label">ONDE VAMOS CELEBRAR</span><strong id="eventPlace">Jardim Pantanal · Jardim Helena</strong><small id="eventAddress">Rua Solange, 123 · CEP 08180-633</small><small id="eventReference">Ao lado do Parque do Jardim Helena</small><div class="location-actions"><a class="map-button" id="mapButton" href="https://www.google.com/maps/search/?api=1&query=Rua%20Solange%2C%20123%2C%20Jardim%20Pantanal%2C%20Jardim%20Helena%2C%20S%C3%A3o%20Paulo%2C%20SP" target="_blank" rel="noopener">ABRIR NO MAPS ↗</a><button class="copy-address-button" id="copyAddressButton" type="button">COPIAR ENDEREÇO</button></div></div>
+              </div>
+              <p class="card-message" id="message">Sua presença tornará esse momento ainda mais especial.</p>
+              <a class="rsvp-button" id="rsvpButton" href="#" target="_blank" rel="noopener">CONFIRMAR PRESENÇA <span>↗</span></a>
+              <button class="replay-button" id="replay" type="button">↻ VOLTAR AO INÍCIO</button>
+              <div class="card-bottom-ornament">✧　❧　✧</div>
+            </div>
+            <button class="card-tear" id="openDetails" type="button" aria-label="Rasgar a segunda carta e revelar as informações do evento">
+              <span class="tear-half tear-left" aria-hidden="true"></span><span class="tear-half tear-right" aria-hidden="true"></span>
+              <span class="tear-label"><small>OS DETALHES DA CELEBRAÇÃO</small><strong>Vamos celebrar<br><em>um momento especial</em></strong><small>TOQUE PARA RASGAR</small></span>
+            </button>
+          </article>
         </div>
-        <button class="book-cover" id="openLetter" type="button" aria-label="Rasgar a folha azul e revelar o convite" aria-expanded="false">
-          <span class="tear-half tear-left" aria-hidden="true"></span><span class="tear-half tear-right" aria-hidden="true"></span>
-        </button>
       </div></div>
     </section>
     <footer class="footer">FEITO COM CARINHO <span>✦</span> SOB A LUZ DO OCEANO</footer>
