@@ -9,5 +9,7 @@ window.INVITATION_CONFIG = {
   reference: "Ao lado do Parque do Jardim Helena",
   message: "Sua presença tornará esse momento ainda mais especial.",
   giftNote: "Sua presença é o melhor presente.",
+  pixKey: "",
+  pixKeyLabel: "Chave Pix",
   whatsapp: "5511940102857"
 };
