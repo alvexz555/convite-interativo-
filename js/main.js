@@ -73,17 +73,6 @@
     if(openDetails.classList.contains("torn")) return;
     openDetails.classList.add("torn");
   }
-  function replay(){
-    book.classList.remove("stage-two");
-    openLetter.classList.remove("torn");
-    openDetails.classList.remove("torn");
-    detailsCard.setAttribute("aria-hidden","true");
-    document.getElementById("messageCard").setAttribute("aria-hidden","false");
-    invitation.setAttribute("aria-hidden","true");
-    ocean.classList.remove("opened");
-    shell.disabled=false;
-    window.scrollTo({top:0,behavior:"smooth"});
-  }
   shell.addEventListener("click",revealLetter);
   openLetter.addEventListener("click",tearFirstCard);
   document.getElementById("messageCard").addEventListener("click", () => {
@@ -92,5 +81,4 @@
     }
   });
   openDetails.addEventListener("click",tearSecondCard);
-  document.getElementById("replay").addEventListener("click",replay);
 })();
