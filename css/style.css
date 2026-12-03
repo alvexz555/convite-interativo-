@@ -787,3 +787,26 @@ h2 em{color:#b47d91}
 @media(prefers-reduced-motion:reduce){
   .card-tear .tear-half{transition-duration:.01ms !important;transition-delay:0s !important}
 }
+
+
+/* Correção final do recorte: as metades precisam sair da própria camada clicável */
+.card-tear{
+  overflow:visible !important;
+  background:transparent !important;
+}
+.card-tear .tear-half{
+  display:block !important;
+  position:absolute !important;
+  top:0 !important;
+  bottom:0 !important;
+  width:50.8% !important;
+  opacity:1 !important;
+  transition:transform 2.65s cubic-bezier(.22,.68,.18,1) .08s !important;
+  animation:none !important;
+  will-change:transform;
+}
+.card-tear .tear-left{left:0 !important;right:auto !important;transform:translate3d(0,0,0) !important}
+.card-tear .tear-right{right:0 !important;left:auto !important;transform:translate3d(0,0,0) !important}
+.card-tear.torn{background:transparent !important;overflow:visible !important}
+.card-tear.torn .tear-left{transform:translate3d(-220%,6%,0) rotate(-7deg) !important;opacity:1 !important}
+.card-tear.torn .tear-right{transform:translate3d(220%,-6%,0) rotate(7deg) !important;opacity:1 !important}
