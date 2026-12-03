@@ -693,3 +693,28 @@ h2 em{color:#b47d91}
  .card-tear.torn .tear-left{transform:translate3d(-112%,7%,0) !important}
  .card-tear.torn .tear-right{transform:translate3d(112%,-6%,0) !important}
 }
+
+
+/* Movimento lateral mais evidente das duas metades azuis */
+.card-tear.torn .tear-left{
+  animation:paperSlideLeft 1.85s cubic-bezier(.18,.72,.16,1) both !important;
+}
+.card-tear.torn .tear-right{
+  animation:paperSlideRight 1.85s cubic-bezier(.18,.72,.16,1) both !important;
+}
+@keyframes paperSlideLeft{
+  0%{transform:translate3d(0,0,0) rotate(0) scale(1)}
+  14%{transform:translate3d(-2%,0,0) rotate(-1deg) scale(1.015)}
+  38%{transform:translate3d(-42%,3%,0) rotate(-4deg) scale(1.025)}
+  100%{transform:translate3d(-155%,7%,0) rotate(-7deg) scale(1.04)}
+}
+@keyframes paperSlideRight{
+  0%{transform:translate3d(0,0,0) rotate(0) scale(1)}
+  14%{transform:translate3d(2%,0,0) rotate(1deg) scale(1.015)}
+  38%{transform:translate3d(42%,-3%,0) rotate(4deg) scale(1.025)}
+  100%{transform:translate3d(155%,-6%,0) rotate(7deg) scale(1.04)}
+}
+@media(prefers-reduced-motion:reduce){
+  .card-tear.torn .tear-left{transform:translate3d(-155%,7%,0) !important}
+  .card-tear.torn .tear-right{transform:translate3d(155%,-6%,0) !important}
+}
