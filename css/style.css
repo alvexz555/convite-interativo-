@@ -718,3 +718,29 @@ h2 em{color:#b47d91}
   .card-tear.torn .tear-left{transform:translate3d(-155%,7%,0) !important}
   .card-tear.torn .tear-right{transform:translate3d(155%,-6%,0) !important}
 }
+
+
+/* Abertura mais lenta e legível: pausa, separação e saída completa */
+.card-tear.torn .tear-left{
+  animation:paperSlideLeft 2.8s cubic-bezier(.22,.68,.18,1) both !important;
+}
+.card-tear.torn .tear-right{
+  animation:paperSlideRight 2.8s cubic-bezier(.22,.68,.18,1) both !important;
+}
+.card-tear.torn::after{
+  animation:tearSeamFlash .85s ease-out forwards !important;
+}
+@keyframes paperSlideLeft{
+  0%{transform:translate3d(0,0,0) rotate(0) scale(1);filter:brightness(1)}
+  12%{transform:translate3d(0,0,0) rotate(0) scale(1);filter:brightness(1)}
+  28%{transform:translate3d(-12%,1%,0) rotate(-2deg) scale(1.015);filter:brightness(1.15)}
+  62%{transform:translate3d(-78%,4%,0) rotate(-5deg) scale(1.03);filter:brightness(1.04)}
+  100%{transform:translate3d(-175%,8%,0) rotate(-8deg) scale(1.04);filter:brightness(.92)}
+}
+@keyframes paperSlideRight{
+  0%{transform:translate3d(0,0,0) rotate(0) scale(1);filter:brightness(1)}
+  12%{transform:translate3d(0,0,0) rotate(0) scale(1);filter:brightness(1)}
+  28%{transform:translate3d(12%,-1%,0) rotate(2deg) scale(1.015);filter:brightness(1.15)}
+  62%{transform:translate3d(78%,-4%,0) rotate(5deg) scale(1.03);filter:brightness(1.04)}
+  100%{transform:translate3d(175%,-7%,0) rotate(8deg) scale(1.04);filter:brightness(.92)}
+}
