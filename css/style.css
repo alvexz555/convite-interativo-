@@ -800,3 +800,28 @@ h2 em{color:#b47d91}
 .card-tear.torn{background:transparent !important;overflow:visible !important}
 .card-tear.torn .tear-left{transform:translate3d(-220%,6%,0) rotate(-7deg) !important;opacity:1 !important}
 .card-tear.torn .tear-right{transform:translate3d(220%,-6%,0) rotate(7deg) !important;opacity:1 !important}
+
+/* Somente as cartas ficam visíveis sob as folhas azuis */
+.book-pages{
+  background:transparent !important;
+  box-shadow:none !important;
+}
+.book-page,
+.book-page.page-left,
+.book-page.page-right{
+  background:transparent !important;
+  border:0 !important;
+}
+.book-page{
+  overflow:visible !important;
+}
+.page-inner{
+  background:linear-gradient(110deg,#f8f6ed,#eaf4f0 100%) !important;
+  box-shadow:0 4px 18px rgba(14,61,72,.12),inset 0 0 0 1px rgba(255,255,255,.45);
+}
+.page-left .page-inner{
+  background:linear-gradient(100deg,#e5f0ec,#fbf8ef 85%) !important;
+}
+.page-right .page-inner{
+  background:linear-gradient(100deg,#fbf8ef,#edf6f2) !important;
+}
