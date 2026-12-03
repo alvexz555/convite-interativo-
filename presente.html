@@ -10,6 +10,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=20261201-gift">
+  <style>
+    .pix-recipient{margin:0 auto 16px;padding:0 8px 15px;border-bottom:1px solid rgba(93,151,164,.22)}
+    .pix-recipient span{display:block;font:700 8px "DM Sans",sans-serif;letter-spacing:.2em;color:#7c9fa8;margin-bottom:7px}
+    .pix-recipient strong{display:block;font:500 clamp(19px,5vw,24px)/1.2 "Playfair Display",Georgia,serif;color:#b47d91;overflow-wrap:anywhere}
+  </style>
 </head>
 <body>
   <main class="ocean">
@@ -26,7 +31,7 @@
         <h1>Uma lembrança<br><em>com carinho</em></h1>
         <div class="gift-pearl">✧</div>
         <p class="gift-copy">Sua presença já é um presente. Mas, se desejar contribuir com uma lembrança, deixamos esta opção com muito carinho.</p>
-        <div class="pix-panel">
+        <div class="pix-panel">\n          <div class="pix-recipient"><span>UM CARINHO PARA</span><strong id="pixRecipient">Keillayne Alves de Lima</strong></div>
           <span class="pix-label" id="pixLabel">CHAVE PIX</span>
           <strong class="pix-key" id="pixKey">A chave Pix será informada em breve.</strong>
           <button class="pix-copy" id="copyPix" type="button" disabled>CHAVE PIX INDISPONÍVEL</button>
@@ -39,6 +44,6 @@
     <footer class="footer">FEITO COM CARINHO <span>✦</span> SOB A LUZ DO OCEANO</footer>
   </main>
   <script src="js/config.js?v=20261203-pix"></script>
-  <script src="js/gift.js?v=20261201-gift"></script>
+  <script src="js/gift.js?v=20261203-recipient"></script>
 </body>
 </html>
