@@ -825,3 +825,13 @@ h2 em{color:#b47d91}
 .page-right .page-inner{
   background:linear-gradient(100deg,#fbf8ef,#edf6f2) !important;
 }
+
+
+/* A carta fica visível desde o início; o papel azul é apenas uma cobertura */
+.book-page .page-inner,
+.book-page:not(.revealed) .page-inner,
+.book-page.revealed .page-inner{
+  opacity:1 !important;
+  visibility:visible !important;
+  transition:none !important;
+}
