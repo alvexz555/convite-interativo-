@@ -11,5 +11,6 @@ window.INVITATION_CONFIG = {
   giftNote: "Sua presença é o melhor presente.",
   pixKey: "4dd03a5e-955d-402d-8116-c3e2ed4beff5",
   pixKeyLabel: "Chave Pix",
+  pixReceiverName: "Keillayne Alves de Lima",
   whatsapp: "5511940102857"
 };
