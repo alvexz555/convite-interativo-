@@ -67,13 +67,13 @@
     if(event) event.stopPropagation();
     if(openLetter.classList.contains("torn")) return;
     openLetter.classList.add("torn");
-    window.setTimeout(()=>document.getElementById("messageCard").classList.add("revealed"),3000);
+    window.setTimeout(()=>document.getElementById("messageCard").classList.add("revealed"),2750);
   }
   function tearSecondCard(event){
     if(event) event.stopPropagation();
     if(openDetails.classList.contains("torn")) return;
     openDetails.classList.add("torn");
-    window.setTimeout(()=>document.getElementById("detailsCard").classList.add("revealed"),3000);
+    window.setTimeout(()=>document.getElementById("detailsCard").classList.add("revealed"),2750);
   }
   shell.addEventListener("click",revealLetter);
   openLetter.addEventListener("click",tearFirstCard);
