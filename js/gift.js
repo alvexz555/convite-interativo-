@@ -1,6 +1,8 @@
 (() => {
   const config = window.INVITATION_CONFIG || {};
   const key = String(config.pixKey || "").trim();
+  const recipientNode = document.getElementById("pixRecipient");
+  if (recipientNode) recipientNode.textContent = String(config.pixReceiverName || "").trim();
   const label = String(config.pixKeyLabel || "Chave Pix").trim();
   const keyNode = document.getElementById("pixKey");
   const labelNode = document.getElementById("pixLabel");
