@@ -768,3 +768,22 @@ h2 em{color:#b47d91}
   .book-page.revealed .page-inner{transition:none !important}
   .book-page:not(.revealed){transition:none !important}
 }
+
+
+/* Correção robusta: usar transição direta de posição, sem keyframes concorrentes */
+.card-tear .tear-half{
+  transition:transform 2.65s cubic-bezier(.22,.68,.18,1) .12s !important;
+  animation:none !important;
+  will-change:transform;
+}
+.card-tear.torn .tear-left{
+  transform:translate3d(-220%,6%,0) rotate(-7deg) !important;
+  animation:none !important;
+}
+.card-tear.torn .tear-right{
+  transform:translate3d(220%,-6%,0) rotate(7deg) !important;
+  animation:none !important;
+}
+@media(prefers-reduced-motion:reduce){
+  .card-tear .tear-half{transition-duration:.01ms !important;transition-delay:0s !important}
+}
