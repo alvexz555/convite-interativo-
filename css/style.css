@@ -656,3 +656,40 @@ h2 em{color:#b47d91}
 @media(prefers-reduced-motion:reduce){
   .card-tear .tear-half{transition-duration:.01ms !important}
 }
+
+
+/* Rasgo em etapas: tensão, ruptura central e revelação da carta */
+.card-tear{perspective:900px}
+.card-tear::after{
+ content:"";position:absolute;z-index:3;top:-2%;bottom:-2%;left:calc(50% - 5px);width:10px;opacity:0;pointer-events:none;
+ background:linear-gradient(90deg,transparent,rgba(225,249,246,.88) 45%,rgba(255,255,255,.96) 52%,transparent);
+ clip-path:polygon(48% 0,100% 5%,35% 11%,85% 18%,25% 25%,75% 32%,18% 40%,90% 47%,28% 55%,78% 62%,20% 70%,88% 78%,30% 86%,75% 93%,45% 100%,0 100%,55% 93%,12% 86%,68% 78%,10% 70%,80% 62%,22% 55%,72% 47%,10% 40%,82% 32%,25% 25%,75% 18%,15% 11%,65% 5%);
+ filter:drop-shadow(0 0 5px rgba(224,255,255,.7));
+}
+.card-tear .tear-half::after{
+ content:"";position:absolute;top:0;bottom:0;width:12px;opacity:.72;
+ background:linear-gradient(90deg,rgba(220,248,244,.02),rgba(226,250,246,.55),rgba(255,255,255,.12));pointer-events:none;
+}
+.card-tear .tear-left::after{right:0;clip-path:polygon(0 0,100% 4%,35% 9%,100% 16%,28% 23%,100% 30%,22% 38%,100% 46%,30% 54%,100% 62%,24% 70%,100% 78%,32% 86%,100% 94%,0 100%)}
+.card-tear .tear-right::after{left:0;transform:scaleX(-1);clip-path:polygon(0 0,100% 4%,35% 9%,100% 16%,28% 23%,100% 30%,22% 38%,100% 46%,30% 54%,100% 62%,24% 70%,100% 78%,32% 86%,100% 94%,0 100%)}
+.card-tear.torn::after{animation:tearSeamFlash .48s ease-out forwards}
+.card-tear.torn .tear-left{animation:paperPeelLeft 1.45s cubic-bezier(.2,.72,.18,1) both !important;transform-origin:100% 50%}
+.card-tear.torn .tear-right{animation:paperPeelRight 1.45s cubic-bezier(.2,.72,.18,1) both !important;transform-origin:0 50%}
+@keyframes tearSeamFlash{0%{opacity:0;transform:scaleY(.15)}18%{opacity:1;transform:scaleY(1)}55%{opacity:.75}100%{opacity:0;transform:scaleY(1)}}
+@keyframes paperPeelLeft{
+ 0%{transform:translate3d(0,0,0) rotateY(0) rotate(0);filter:brightness(1)}
+ 12%{transform:translate3d(-1%,0,0) rotateY(-8deg) rotate(-1deg);filter:brightness(1.22)}
+ 30%{transform:translate3d(-13%,2%,0) rotateY(-22deg) rotate(-3deg);filter:brightness(1.12)}
+ 100%{transform:translate3d(-112%,7%,0) rotateY(-18deg) rotate(-5deg);filter:brightness(.92)}
+}
+@keyframes paperPeelRight{
+ 0%{transform:translate3d(0,0,0) rotateY(0) rotate(0);filter:brightness(1)}
+ 12%{transform:translate3d(1%,0,0) rotateY(8deg) rotate(1deg);filter:brightness(1.22)}
+ 30%{transform:translate3d(13%,-2%,0) rotateY(22deg) rotate(3deg);filter:brightness(1.12)}
+ 100%{transform:translate3d(112%,-6%,0) rotateY(18deg) rotate(5deg);filter:brightness(.92)}
+}
+@media(prefers-reduced-motion:reduce){
+ .card-tear.torn .tear-left,.card-tear.torn .tear-right{animation:none !important}
+ .card-tear.torn .tear-left{transform:translate3d(-112%,7%,0) !important}
+ .card-tear.torn .tear-right{transform:translate3d(112%,-6%,0) !important}
+}
